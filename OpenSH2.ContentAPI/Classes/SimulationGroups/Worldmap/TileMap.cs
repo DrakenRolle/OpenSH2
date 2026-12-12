@@ -14,6 +14,6 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Worldmap
         /// </summary>
         public List<Tile> AllTiles { get; set; }
 
-        public List<>
+        
     }
 }

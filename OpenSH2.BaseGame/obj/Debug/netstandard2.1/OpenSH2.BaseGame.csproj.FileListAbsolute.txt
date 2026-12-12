@@ -1,0 +1,14 @@
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2.BaseGame.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2.BaseGame.AssemblyInfoInputs.cache
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2.BaseGame.AssemblyInfo.cs
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2.BaseGame.csproj.CoreCompileInputs.cache
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2.BaseGame.sourcelink.json
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\bin\Debug\netstandard2.1\OpenSH2.BaseGame.deps.json
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\bin\Debug\netstandard2.1\OpenSH2.BaseGame.dll
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\bin\Debug\netstandard2.1\OpenSH2.BaseGame.pdb
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\bin\Debug\netstandard2.1\OpenSH2.ContentAPI.dll
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\bin\Debug\netstandard2.1\OpenSH2.ContentAPI.pdb
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2.BaseGame.csproj.AssemblyReference.cache
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2..AB55B077.Up2Date
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2.BaseGame.dll
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.BaseGame\obj\Debug\netstandard2.1\OpenSH2.BaseGame.pdb

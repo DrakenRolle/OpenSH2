@@ -1,0 +1,10 @@
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\obj\Debug\netstandard2.1\OpenSH2.ContentAPI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\obj\Debug\netstandard2.1\OpenSH2.ContentAPI.AssemblyInfoInputs.cache
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\obj\Debug\netstandard2.1\OpenSH2.ContentAPI.AssemblyInfo.cs
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\obj\Debug\netstandard2.1\OpenSH2.ContentAPI.csproj.CoreCompileInputs.cache
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\obj\Debug\netstandard2.1\OpenSH2.ContentAPI.sourcelink.json
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\bin\Debug\netstandard2.1\OpenSH2.ContentAPI.deps.json
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\bin\Debug\netstandard2.1\OpenSH2.ContentAPI.dll
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\bin\Debug\netstandard2.1\OpenSH2.ContentAPI.pdb
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\obj\Debug\netstandard2.1\OpenSH2.ContentAPI.dll
+C:\Users\denni\source\repos\OpenSH2\OpenSH2.ContentAPI\obj\Debug\netstandard2.1\OpenSH2.ContentAPI.pdb
