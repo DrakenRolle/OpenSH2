@@ -54,5 +54,10 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups
         ///,,,,,,,,,,,,,,,,,,,,,:@::::::::::::::::::::::::::::,@@@@@,,,,,,,,,,,;#,,,,,,,,,,
         /// </summary>
         public bool isDefaultAnimation { get; set; } = false;
+
+        public void Run()
+        {
+
+        }
     }
 }

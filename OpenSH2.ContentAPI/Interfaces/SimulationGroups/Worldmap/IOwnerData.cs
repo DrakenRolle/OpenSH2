@@ -9,6 +9,7 @@ namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Worldmap
     /// </summary>
     public interface IOwnerData
     {
+
         public event EventHandler<EventArgs> PlaceBuilding;
         public event EventHandler<EventArgs> DestroyBuilding;
 

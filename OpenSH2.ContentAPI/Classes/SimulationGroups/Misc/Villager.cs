@@ -3,18 +3,21 @@ using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Misc;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Misc
 {
     public class Villager : IVillagerBase
     {
-        public Dictionary<int, Action> ActionSteps { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public Dictionary<int, Action> AnimationSteps { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IProductionBuilding Jobsite { get; set; }
-        List<Action> ISimulating.ActionSteps { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public List<AnimationMetaData> Animations { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<AnimationMetaData> Animations { get; set; }
+
+
+        
+        public List<IBehaviorAction> ActionSteps { get ; set; }
 
         public event EventHandler<EventArgs> OnSimulation;
         public event EventHandler<EventArgs> OnSimulationStart;
@@ -34,6 +37,10 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Misc
 
         }
 
+        public List<IBehaviorAction> GetDefaultActions()
+        {
+            return ActionSteps.Where(x => x.IsDefaultStep).ToList();
+        }
 
         /// <summary>
         /// If now a Villager json is created, in order to get the basic stuff going he just have to define a json kinda like: 
@@ -57,10 +64,16 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Misc
             Animations.Add(new AnimationMetaData() { AnimationName = "Villager.Sit", isDefaultAnimation = true, AnimationAction = () => { } });
             Animations.Add(new AnimationMetaData() { AnimationName = "Villager.Idle", isDefaultAnimation = true, AnimationAction = () => { } });
 
+
+            
+
+
         }
 
         private void Villager_OnSimulation(object sender, EventArgs e)
         {
+            //Still not sure on how to handle Job and Action Scheduling
+            
             //Stuff that has to happen here is recalculation of Happiness Buildings / Torture Buildings Ratio to Percentage for Production Buffs and Freetime percentage (Production = Torture, Freetime = Flowers and stuff
 
         }

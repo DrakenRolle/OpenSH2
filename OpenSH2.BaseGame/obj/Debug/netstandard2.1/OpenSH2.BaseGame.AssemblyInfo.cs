@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OpenSH2.BaseGame")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+befe8db691443b55671d1a7be0a72bcd72e5f2a1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+279b975085d68b78cdf2e0e1ea8ba4b37b007d67")]
 [assembly: System.Reflection.AssemblyProductAttribute("OpenSH2.BaseGame")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OpenSH2.BaseGame")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -19,6 +19,8 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.StorageBuilding
         public List<IBaseItemType> AllowedItemTypes { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public int StorageSize { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public List<StorageContainer> StorageContainers { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<IBehaviorAction> ActionSteps { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<AnimationMetaData> Animations { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public event EventHandler<EventArgs> Placed;
         public event EventHandler<EventArgs> Destroyed;

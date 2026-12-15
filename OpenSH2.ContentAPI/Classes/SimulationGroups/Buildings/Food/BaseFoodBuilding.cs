@@ -1,10 +1,13 @@
-﻿using OpenSH2.ContentAPI.Classes.SimulationGroups.Worldmap;
+﻿using OpenSH2.ContentAPI.Classes.SimulationGroups.Misc;
+using OpenSH2.ContentAPI.Classes.SimulationGroups.Worldmap;
 using OpenSH2.ContentAPI.Interfaces;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings.Food;
+using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Misc.Jobs;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Worldmap;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
@@ -16,12 +19,18 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
         public Tile Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public List<Tile> Blocked { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public List<Action> Interactions { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public Dictionary<int, Action> ProductionStepsBindings { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
-        /// <summary>
-        /// Important to say, that those are the AnimationSteps for the Building
-        /// </summary>
-        public Dictionary<int, object> AnimationStepsBinding { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public IJob JobTypeMetaData { get; set; }
+
+        public List<Villager> WorkersEmployedAtBuilding = new List<Villager>();
+        public List<Villager> WorkersCurrentlyInsideBuilding = new List<Villager>();
+
+        public bool WorkAllowed { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public bool Accessable { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public int WorkersRequiredCount { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<IBehaviorAction> ActionSteps { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<AnimationMetaData> Animations { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public bool IsHarvestOnGoing { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public event EventHandler<EventArgs> Placed;
         public event EventHandler<EventArgs> Destroyed;
@@ -59,6 +68,21 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
             KeyPress += BaseFoodBuilding_KeyPress;
             Selected += BaseFoodBuilding_Selected;
             Deselected += BaseFoodBuilding_Deselected;
+            OnSimulation += BaseFoodBuilding_OnSimulation;
+        }
+
+        private void BaseFoodBuilding_OnSimulation(object sender, EventArgs e)
+        {
+            if(IsHarvestOnGoing == false && WorkAllowed && WorkersCurrentlyInsideBuilding.Count == WorkersRequiredCount)
+            {
+                //Check Ressource Depot if enough is somewhere to pick up. Lookup to Playerlevel Up and Down to BuildingCollection.Where(x => x.IsStorage && x.StorageFilter.Contains(....)
+                
+                //Run Default Harvesting Animation
+                
+                Animations.Where(x => x.AnimationName == "StartJob").FirstOrDefault().Run();
+            }
+
+            
         }
 
         private void BaseFoodBuilding_Deselected(object sender, EventArgs e)

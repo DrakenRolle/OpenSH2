@@ -13,7 +13,7 @@ namespace OpenSH2.ContentAPI.Interfaces
         /// The Actions based on Simulation Data. Like Stonequarry start timer 10 Seconds, then give Player, Rock, then Go to Church or something like that
         /// To make this also Visually happening you have to implement the IAnimateable Interface and its functionallity.
         /// </summary>
-        public List<Action> ActionSteps { get; set; }
+        public List<IBehaviorAction> ActionSteps { get; set; }
 
         /// <summary>
         /// Need to add here some kind of Counter whatever as EventArgs....

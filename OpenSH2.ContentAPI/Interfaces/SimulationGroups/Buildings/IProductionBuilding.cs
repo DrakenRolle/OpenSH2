@@ -1,11 +1,16 @@
-﻿using System;
+﻿using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Misc;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings
 {
-    public interface IProductionBuilding : IBuildingBase
+    public interface IProductionBuilding: IBuildingBase
     {
+        public bool WorkAllowed { get; set; }
+        public bool Accessable { get; set; }                
+        public bool IsHarvestOnGoing { get; set; }
+        public int WorkersRequiredCount { get; set; }
         /// <summary>
         /// Those Steps are Simulation Step Counter Values bound to Actions to be executed on each step. 
         /// This could be extended into a parellel system that also executes Animations at those steps. 
@@ -14,12 +19,6 @@ namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings
         /// The thought of me is, that the Unity Event Invoker gets passed down to there, from here just an invoke happens that gets redirected into unity. This makes the whole System really good reusable in Unity Itself
         /// 
         /// /// </summary>
-        public Dictionary<int, Action> ProductionStepsBindings { get; set; }
-
-        /// <summary>
-        /// TODO OBJECT TO PROPER UNTIY META TYPE
-        /// </summary>
-        public Dictionary<int, object> AnimationStepsBinding { get; set; }
         public event EventHandler<EventArgs> CanGetHarvested;
         public event EventHandler<EventArgs> StartingHarvest;
         public event EventHandler<EventArgs> EndingHarvest;
@@ -27,3 +26,4 @@ namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings
 
     }
 }
+ 

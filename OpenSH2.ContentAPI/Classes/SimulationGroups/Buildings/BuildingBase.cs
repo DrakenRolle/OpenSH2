@@ -8,13 +8,17 @@ using System.Text;
 
 namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings
 {
-    internal class BuildingBase: IBuildingBase
+    public class BuildingBase: IBuildingBase
     {
         public IPlayingActor Owner { get; set; }
         public IAssetMetaData AssetMetaData { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public Tile Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
         public List<Tile> Blocked { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public List<Action> Interactions { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+        public List<IBehaviorAction> ActionSteps { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<AnimationMetaData> Animations { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public event EventHandler<EventArgs> Placed;
         public event EventHandler<EventArgs> Destroyed;
