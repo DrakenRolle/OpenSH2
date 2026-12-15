@@ -6,7 +6,7 @@ using System.Text;
 
 namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings
 {
-    public interface IBuildingBaseBehavior : IBaseAssetBehaviorScript
+    public interface IBuildingBaseBehavior : IBaseAssetBehaviorScript, ISimulating
     {
         /// <summary>
         /// This is to check for Multiplayer if we need this Property at all. But quite Possible especially regarding animation on host and client side
@@ -28,6 +28,6 @@ namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings
         /// </summary>
         public event EventHandler<EventArgs> Updated;
 
-
+        
     }
 }
