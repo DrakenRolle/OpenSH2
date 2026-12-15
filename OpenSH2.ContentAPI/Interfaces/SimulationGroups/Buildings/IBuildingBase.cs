@@ -12,7 +12,10 @@ namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings
         //This allows to have possibly the Same Building but different interactions. This is needed for Multiplayer too. So his Bakers and mine behave diffrent. 
         public List<Action> Interactions { get; set; }
 
+        public List<Action> AnimationSteps { get; set; }
 
+        //In Example here could be important, that Cancelation Critera are handled. Like: Check if Building has Worker or Ressources are Available or Route. But everywhere, where an Action right now its just Dummy for better Type. Dependency Injection in this regard could help. 
+        public List<Action> ActionSteps { get; set; }
         //Not final here. I need just some Base Implementation Interface for a Buiilding from Start to finish
     }
 }

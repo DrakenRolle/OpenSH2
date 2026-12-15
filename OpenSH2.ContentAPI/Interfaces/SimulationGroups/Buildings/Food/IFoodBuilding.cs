@@ -4,7 +4,8 @@ using System.Text;
 
 namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings.Food
 {
-    public interface IFoodBuilding : IProductionBuilding
+
+    public interface IFoodBuilding : IProductionBuilding, IAnimateable
     {
         
     }

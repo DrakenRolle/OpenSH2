@@ -4,7 +4,8 @@ using System.Text;
 
 namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Misc
 {
-    public interface IVillagerBase
+    public interface IVillagerBase : IMovableAsset,INonControllableBehavior, IAnimateable
     {
+
     }
 }

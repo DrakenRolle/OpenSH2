@@ -17,6 +17,10 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
         public List<Tile> Blocked { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public List<Action> Interactions { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public Dictionary<int, Action> ProductionStepsBindings { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+        /// <summary>
+        /// Important to say, that those are the AnimationSteps for the Building
+        /// </summary>
         public Dictionary<int, object> AnimationStepsBinding { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public event EventHandler<EventArgs> Placed;
