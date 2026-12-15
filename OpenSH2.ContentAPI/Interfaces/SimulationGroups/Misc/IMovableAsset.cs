@@ -11,7 +11,7 @@ namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Misc
     /// </summary>
     public interface IMovableAsset
     {
-
+        public bool IsMoving { get; }
         public void MoveAssetToPos(Vector2 pos);
         public void TurnAsset(Vector2 rotation);
     }

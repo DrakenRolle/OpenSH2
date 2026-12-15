@@ -15,9 +15,18 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Misc
         public IProductionBuilding Jobsite { get; set; }
         public List<AnimationMetaData> Animations { get; set; }
 
+        public bool IsDead { get; set; }
 
-        
-        public List<IBehaviorAction> ActionSteps { get ; set; }
+        public List<IBehaviorAction> ActionSteps { get; set; }
+
+        private bool m_IsMoving;
+
+
+
+        public bool IsMoving
+        {
+            get{ return m_IsMoving; }
+        }
 
         public event EventHandler<EventArgs> OnSimulation;
         public event EventHandler<EventArgs> OnSimulationStart;
@@ -31,9 +40,15 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Misc
 
 
         }
+        /// <summary>
+        /// He got YEEEETED
+        /// </summary>
+        public void KillVillager()
+        {
 
+        }
         private void Villager_OnSimulationStop(object sender, EventArgs e)
-        {            
+        {
 
         }
 
@@ -57,15 +72,15 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Misc
         private void Villager_OnSimulationStart(object sender, EventArgs e)
         {
             Animations = new List<AnimationMetaData>();
-            Animations.Add(new AnimationMetaData() { AnimationName = "Villager.Death", isDefaultAnimation = true, AnimationAction = () => {  } });
-            Animations.Add(new AnimationMetaData() { AnimationName = "Villager.StartJob", isDefaultAnimation =true, AnimationAction = () => { } });
+            Animations.Add(new AnimationMetaData() { AnimationName = "Villager.Death", isDefaultAnimation = true, AnimationAction = () => { } });
+            Animations.Add(new AnimationMetaData() { AnimationName = "Villager.StartJob", isDefaultAnimation = true, AnimationAction = () => { } });
             Animations.Add(new AnimationMetaData() { AnimationName = "Villager.StopJob", isDefaultAnimation = true, AnimationAction = () => { } });
             Animations.Add(new AnimationMetaData() { AnimationName = "Villager.Transport", isDefaultAnimation = true, AnimationAction = () => { } });
             Animations.Add(new AnimationMetaData() { AnimationName = "Villager.Sit", isDefaultAnimation = true, AnimationAction = () => { } });
             Animations.Add(new AnimationMetaData() { AnimationName = "Villager.Idle", isDefaultAnimation = true, AnimationAction = () => { } });
 
 
-            
+
 
 
         }
@@ -73,7 +88,7 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Misc
         private void Villager_OnSimulation(object sender, EventArgs e)
         {
             //Still not sure on how to handle Job and Action Scheduling
-            
+
             //Stuff that has to happen here is recalculation of Happiness Buildings / Torture Buildings Ratio to Percentage for Production Buffs and Freetime percentage (Production = Torture, Freetime = Flowers and stuff
 
         }

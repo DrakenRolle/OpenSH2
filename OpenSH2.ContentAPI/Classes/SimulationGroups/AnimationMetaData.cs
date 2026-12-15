@@ -1,11 +1,14 @@
-﻿using System;
+﻿using OpenSH2.ContentAPI.Interfaces;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace OpenSH2.ContentAPI.Classes.SimulationGroups
 {
-    public class AnimationMetaData
+    public class AnimationMetaData : IAssetSourceData
     {
+
+        public IAssetSourceData AssetSourceData { get; set; }
         public Action AnimationAction { get; set; }
         public string AnimationName { get; set; }
 
@@ -54,6 +57,9 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups
         ///,,,,,,,,,,,,,,,,,,,,,:@::::::::::::::::::::::::::::,@@@@@,,,,,,,,,,,;#,,,,,,,,,,
         /// </summary>
         public bool isDefaultAnimation { get; set; } = false;
+        public string Name { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public string ModelFileData { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public object AssetModel { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public void Run()
         {

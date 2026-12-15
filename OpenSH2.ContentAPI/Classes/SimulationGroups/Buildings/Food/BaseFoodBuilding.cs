@@ -77,7 +77,7 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
             {
                 //Check Ressource Depot if enough is somewhere to pick up. Lookup to Playerlevel Up and Down to BuildingCollection.Where(x => x.IsStorage && x.StorageFilter.Contains(....)
                 
-                //Run Default Harvesting Animation
+                //Run Default Harvesting Animation, or how i imagine this at some point.
                 
                 Animations.Where(x => x.AnimationName == "StartJob").FirstOrDefault().Run();
             }
@@ -137,7 +137,10 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
 
         private void BaseFoodBuilding_Destroyed(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            foreach(var curWorker in WorkersCurrentlyInsideBuilding)
+            {
+                curWorker.
+            }
         }
 
         private void BaseFoodBuilding_Placed(object sender, EventArgs e)

@@ -15,5 +15,7 @@ namespace OpenSH2.ContentAPI.Interfaces
         /// Best Solution i would prefer would be via the Action Steps executing those Animations
         /// </summary>
         public List<AnimationMetaData> Animations { get; set; }
+
+        public 
     }
 }
