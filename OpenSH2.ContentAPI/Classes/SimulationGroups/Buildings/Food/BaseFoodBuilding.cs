@@ -1,6 +1,7 @@
 ﻿using OpenSH2.ContentAPI.Classes.SimulationGroups.Worldmap;
 using OpenSH2.ContentAPI.Interfaces;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings;
+using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings.Food;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Worldmap;
 using System;
 using System.Collections.Generic;
@@ -8,12 +9,15 @@ using System.Text;
 
 namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
 {
-    public class BaseFoodBuilding : IBuildingBase
+    public class BaseFoodBuilding : IFoodBuilding
     {
         public IPlayingActor Owner { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IAssetMetaData AssetMetaData { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public Tile Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public List<Tile> Blocked { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<Action> Interactions { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public Dictionary<int, Action> ProductionStepsBindings { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public Dictionary<int, object> AnimationStepsBinding { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
         public event EventHandler<EventArgs> Placed;
         public event EventHandler<EventArgs> Destroyed;
@@ -27,6 +31,14 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
         public event EventHandler<EventArgs> KeyPress;
         public event EventHandler<EventArgs> Selected;
         public event EventHandler<EventArgs> Deselected;
+        public event EventHandler<EventArgs> OnSimulation;
+        public event EventHandler<EventArgs> OnSimulationStart;
+        public event EventHandler<EventArgs> OnSimulationStop;
+        public event EventHandler<EventArgs> CanGetHarvested;
+        public event EventHandler<EventArgs> StartingHarvest;
+        public event EventHandler<EventArgs> EndingHarvest;
+        public event EventHandler<EventArgs> CancelHarvest;
+
         public BaseFoodBuilding(IPlayingActor _owner)
         {
             Owner = _owner;

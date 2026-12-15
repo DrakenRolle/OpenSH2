@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OpenSH2.ContentAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+13a17f0c1313cd55915f97c0bd895dc8317c93b1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a6cd4db068be6731b8ee4667d42918812bec885")]
 [assembly: System.Reflection.AssemblyProductAttribute("OpenSH2.ContentAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OpenSH2.ContentAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

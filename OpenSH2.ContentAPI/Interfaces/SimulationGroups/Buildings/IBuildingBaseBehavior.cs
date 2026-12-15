@@ -22,12 +22,6 @@ namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings
         /// The Data Bindings for this have to be put into the json probably. Could be code to i guess dont know. 
         /// </summary>
         public event EventHandler<EventArgs> Constructing;
-
-        /// <summary>
-        /// Simulation trigger. What could be important at Eventargs. Probably some kind of Building Meta Data.
-        /// </summary>
-        public event EventHandler<EventArgs> Updated;
-
         
     }
 }
