@@ -12,6 +12,7 @@ namespace OpenSH2.BaseGame.Classes.SimulationGroups.Misc
     {
         public CheeseJob(List<Recipe> _recipes) : base("Cheese Recipe", _recipes)
         {
+
         }
     }
 }

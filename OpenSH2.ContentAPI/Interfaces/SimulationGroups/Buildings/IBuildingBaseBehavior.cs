@@ -11,7 +11,7 @@ namespace OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings
         /// <summary>
         /// This is to check for Multiplayer if we need this Property at all. But quite Possible especially regarding animation on host and client side
         /// </summary>
-        public IPlayingActor Owner { get; set; }
+        public BuildingActor Owner { get; set; }
 
         public event EventHandler<EventArgs> Placed;
         public event EventHandler<EventArgs> Destroyed;

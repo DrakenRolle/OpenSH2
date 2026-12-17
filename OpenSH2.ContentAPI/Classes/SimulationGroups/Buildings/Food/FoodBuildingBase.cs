@@ -2,7 +2,7 @@
 using OpenSH2.ContentAPI.Classes.SimulationGroups.Worldmap;
 using OpenSH2.ContentAPI.Interfaces;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings;
-using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings.Food;
+//using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Buildings.Food;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Misc.Jobs;
 using OpenSH2.ContentAPI.Interfaces.SimulationGroups.Worldmap;
 using System;
@@ -12,14 +12,16 @@ using System.Text;
 
 namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
 {
-    public class BaseFoodBuilding : IFoodBuilding
-    {
-        public IPlayingActor Owner { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public IAssetMetaData AssetMetaData { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public Tile Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public List<Tile> Blocked { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public List<Action> Interactions { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
+    public class FoodBuildingBase : BuildingBase
+    {
+
+
+        /// <summary>
+        /// The Big Question here is, on which level should the Game validate if the Job that gets executed here is valid at this building. 
+        /// By DependencyInjecting the JobType i can make sure only people with same job can execute it. 
+        /// In Example all Apple Gatherers can gather also on neigbouring Treefarms. But not Cheesers.
+        /// </summary>
         public IJob JobTypeMetaData { get; set; }
 
         public List<Villager> WorkersEmployedAtBuilding = new List<Villager>();
@@ -28,31 +30,13 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
         public bool WorkAllowed { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public bool Accessable { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public int WorkersRequiredCount { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public List<IBehaviorAction> ActionSteps { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public List<AnimationMetaData> Animations { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public bool IsHarvestOnGoing { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-
-        public event EventHandler<EventArgs> Placed;
-        public event EventHandler<EventArgs> Destroyed;
-        public event EventHandler<EventArgs> Constructing;
-        public event EventHandler<EventArgs> Updated;
-        public event EventHandler<EventArgs> OnAssetLoaded;
-        public event EventHandler<EventArgs> OnAssetUnloaded;
-        public event EventHandler<EventArgs> Clicked;
-        public event EventHandler<EventArgs> MouseDown;
-        public event EventHandler<EventArgs> MouseUp;
-        public event EventHandler<EventArgs> KeyPress;
-        public event EventHandler<EventArgs> Selected;
-        public event EventHandler<EventArgs> Deselected;
-        public event EventHandler<EventArgs> OnSimulation;
-        public event EventHandler<EventArgs> OnSimulationStart;
-        public event EventHandler<EventArgs> OnSimulationStop;
         public event EventHandler<EventArgs> CanGetHarvested;
         public event EventHandler<EventArgs> StartingHarvest;
         public event EventHandler<EventArgs> EndingHarvest;
         public event EventHandler<EventArgs> CancelHarvest;
 
-        public BaseFoodBuilding(IPlayingActor _owner)
+        public FoodBuildingBase(BuildingActor _owner)
         {
             Owner = _owner;
 
@@ -112,6 +96,7 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
 
         private void BaseFoodBuilding_Clicked(object sender, EventArgs e)
         {
+            //Execute Animation/Unity Function to activate Highlighted
             throw new NotImplementedException();
         }
 
@@ -139,7 +124,7 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.Food
         {
             foreach(var curWorker in WorkersCurrentlyInsideBuilding)
             {
-                curWorker.
+                curWorker.KillVillager();
             }
         }
 

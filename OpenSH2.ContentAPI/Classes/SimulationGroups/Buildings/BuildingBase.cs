@@ -8,17 +8,19 @@ using System.Text;
 
 namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings
 {
-    public class BuildingBase: IBuildingBase
+    /// <summary>
+    /// Probably will abstract some behavior in a class to for building stuff, as it has heavy overlapping with stuff like bushes and rocks n stuff. so why not also handle those together.
+    /// </summary>
+    public class BuildingBase: Simulation, IBuildingBaseBehavior, IWorldMapAsset, ISimulating, IAnimateable
     {
-        public IPlayingActor Owner { get; set; }
-        public IAssetMetaData AssetMetaData { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public Tile Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public BuildingActor Owner { get; set; }
+        public IAssetMetaData AssetMetaData { get ; set ; }
+        public Tile Position { get; set ; }
 
-        public List<Tile> Blocked { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public List<Action> Interactions { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<Tile> Blocked { get ; set ; }
+        public List<Action> Interactions { get; set; }
 
-        public List<IBehaviorAction> ActionSteps { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public List<AnimationMetaData> Animations { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public List<AnimationMetaData> Animations { get; set; }
 
         public event EventHandler<EventArgs> Placed;
         public event EventHandler<EventArgs> Destroyed;
@@ -32,11 +34,9 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings
         public event EventHandler<EventArgs> KeyPress;
         public event EventHandler<EventArgs> Selected;
         public event EventHandler<EventArgs> Deselected;
-        public event EventHandler<EventArgs> OnSimulation;
-        public event EventHandler<EventArgs> OnSimulationStart;
-        public event EventHandler<EventArgs> OnSimulationStop;
 
-        public BuildingBase(IPlayingActor _owner)
+
+        public BuildingBase(BuildingActor _owner)
         {
             Owner = _owner;
 
@@ -52,26 +52,7 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings
             KeyPress += BaseBuilding_KeyPress;
             Selected += BaseBuilding_Selected;
             Deselected += BaseBuilding_Deselected;
-            OnSimulation += BuildingBase_OnSimulation;
-            OnSimulationStart += BuildingBase_OnSimulationStart;
-            OnSimulationStop += BuildingBase_OnSimulationStop;
         }
-
-        private void BuildingBase_OnSimulationStop(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
-        private void BuildingBase_OnSimulationStart(object sender, EventArgs e)
-        {
-            //Runs basicly after an Building was placed but as the First action after it. Like Spawn this or do that. 
-        }
-
-        private void BuildingBase_OnSimulation(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
         private void BaseBuilding_Deselected(object sender, EventArgs e)
         {
             throw new NotImplementedException();

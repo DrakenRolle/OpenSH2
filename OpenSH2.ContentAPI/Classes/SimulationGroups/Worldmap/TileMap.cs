@@ -12,8 +12,8 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Worldmap
         /// <summary>
         /// Simple data for now. Added it so i can properly represent Buildings Data
         /// </summary>
-        public List<Tile> AllTiles { get; set; }
+        public List<Tile> AllTiles { get; set; } = new List<Tile>();
 
-        
+        public KeyValuePair<int,int> Worldmap = new KeyValuePair<int,int>();
     }
 }

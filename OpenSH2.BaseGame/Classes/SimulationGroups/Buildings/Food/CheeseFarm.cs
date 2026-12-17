@@ -14,10 +14,10 @@ namespace OpenSH2.BaseGame.Classes.SimulationGroups.Buildings.Food
     /// This is the behavior Script for the Cheese Building. The JobType Generic gets filled by the JSON Loader. The loads all the diffrent Jobs beforehand. 
     /// </summary>
     /// <typeparam name="JobType"></typeparam>
-    public class CheeseFarm<JobType> : BaseFoodBuilding<JobType> where JobType : IJob
+    public class CheeseFarm : FoodBuildingBase
     {
         
-        public CheeseFarm(IPlayingActor _owner) : base(_owner)
+        public CheeseFarm(BuildingActor _owner) : base(_owner)
         {
            
         }

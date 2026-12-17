@@ -12,7 +12,7 @@ namespace OpenSH2.ContentAPI.Classes.SimulationGroups.Buildings.StorageBuilding
     public class StorageBuildingBase : IStorageBuilding
     {
         public List<Action> Interactions { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
-        public IPlayingActor Owner { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public IShapingActor Owner { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public IAssetMetaData AssetMetaData { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public Tile Position { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
         public List<Tile> Blocked { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
